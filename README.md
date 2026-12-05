@@ -48,3 +48,19 @@ client ──► API ──► Valkey ──► Store
 2. 間に Valkey を挟み、まず素朴な write-through を実装する
 3. 遅延・停止を注入し、どこで何が失われるかを記録する
 4. write-behind / バッチ flush / 背圧を足し、損失の境界を明示する
+
+## 動かす
+
+valkey を Docker で起動:
+
+```sh
+docker compose up -d valkey
+```
+
+API はバイナリで起動:
+
+```sh
+make build
+./bin/bedrock-training
+curl -s localhost:8080/health
+```
